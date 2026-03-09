@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 let numero1 = "";
 let operador = "";
@@ -73,3 +74,63 @@ function calcular() {
 //     document.getElementById("display").value = "Erro";
 //   }
 // }
+=======
+const visor = document.getElementById("visor")
+
+let numeroAtual = "";
+let resultado = 0;
+let operador = null;
+
+function adicionar(valor) {
+
+    //Se for operador
+    if ("+-*/".includes(valor)) {
+        //Se já existe número digitado
+        if (numeroAtual !== "") {
+
+            if (operador === null) {
+                resultado = parseFloat(numeroAtual);
+            } else {
+                calcularParcial();
+            }
+
+            numeroAtual = "";
+        }
+
+        operador = valor;
+        visor.value += valor;
+        return;
+    }
+
+    //Se for numero
+    numeroAtual += valor;
+    visor.value += valor;
+
+}
+
+function calcularParcial() {
+    const numero = parseFloat(numeroAtual);
+
+    if (operador === "+") resultado += numero;
+    if (operador === "-") resultado -= numero;
+    if (operador === "*") resultado *= numero;
+    if (operador === "/") resultado /= numero;
+}
+
+function calcular() {
+    if (numeroAtual === "" || operador === null) return;
+
+    calcularParcial();
+    visor.value = resultado;
+
+    numeroAtual = "";
+    operador = null;
+}
+
+function limpar() {
+    visor.value = "";
+    numeroAtual = "";
+    resultado = 0;
+    operador = null;
+}
+>>>>>>> 7d5faa20e8bcb831cc60ec47bd8af835ae02bd45
